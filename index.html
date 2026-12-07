@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Book Library</title>
+<style>
+:root {
+  --bg: #faf9f6;
+  --white: #ffffff;
+  --text: #292d32;
+  --muted: #777b80;
+  --accent: #536b5c;
+  --border: #e9e7e1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.logo { font-size: 23px; font-weight: bold; }
+.logo span { color: var(--accent); }
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  margin-left: 22px;
+  font-size: 14px;
+}
+.hero {
+  text-align: center;
+  padding: 65px 20px 45px;
+}
+.hero h1 { font-size: 38px; margin: 0 0 14px; }
+.hero p { color: var(--muted); line-height: 1.7; }
+.search {
+  max-width: 520px;
+  margin: 25px auto 0;
+  display: flex;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+.search button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0 22px;
+  cursor: pointer;
+}
+.container { max-width: 1100px; margin: auto; padding: 20px; }
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+.section-title h2 { font-size: 24px; }
+select {
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 5px;
+  color: var(--text);
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.category {
+  border: 1px solid var(--border);
+  background: white;
+  padding: 9px 17px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.category.active, .category:hover {
+  background: var(--accent);
+  color: white;
+}
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+}
+.book {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform .2s;
+}
+.book:hover { transform: translateY(-4px); }
+.cover {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 54px;
+  background: #e9e8df;
+}
+.cover.green { background: #dce6dc; }
+.cover.blue { background: #dce5ed; }
+.cover.cream { background: #eee4d6; }
+.cover.pink { background: #eadfe3; }
+.book-info { padding: 17px; }
+.book-info h3 { margin: 0 0 9px; font-size: 17px; }
+.book-info p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 6px 0;
+}
+.book-info button {
+  width: 100%;
+  padding: 11px;
+  margin-top: 13px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.book-info button:hover { background: #405447; }
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 45px;
+}
+footer {
+  margin-top: 65px;
+  padding: 30px 15px;
+  text-align: center;
+  background: white;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+@media(max-width:600px) {
+  header { padding: 16px; }
+  nav a { margin-left: 9px; font-size: 12px; }
+  .logo { font-size: 19px; }
+  .hero { padding: 45px 15px 30px; }
+  .hero h1 { font-size: 29px; }
+  .container { padding: 15px; }
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cover { height: 145px; font-size: 42px; }
+  .book-info { padding: 12px; }
+  .book-info h3 { font-size: 15px; }
+}
+@media(max-width:370px) {
+  .book-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">E-Book <span>Library</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#books">Books</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Welcome to E-Book Library</h1>
+  <p>Discover, read and download your favourite books.<br>
+  ज्ञानाचा खजिना आता तुमच्या हातात!</p>
+
+  <div class="search">
+    <input id="searchInput" type="search"
+      placeholder="Search books, authors...">
+    <button onclick="renderBooks()">Search</button>
+  </div>
+</section>
+
+<main class="container" id="books">
+  <div class="section-title">
+    <h2>Our Book Collection</h2>
+    <select id="language" onchange="renderBooks()">
+      <option value="All">All Languages</option>
+      <option value="English">English</option>
+      <option value="Hindi">हिंदी</option>
+      <option value="Marathi">मराठी</option>
+    </select>
+  </div>
+
+  <div class="categories">
+    <button class="category active" data-cat="All">All Books</button>
+    <button class="category" data-cat="Education">Education</button>
+    <button class="category" data-cat="Story">Stories</button>
+    <button class="category" data-cat="Motivation">Motivation</button>
+    <button class="category" data-cat="Literature">Literature</button>
+  </div>
+
+  <div class="book-grid" id="bookGrid"></div>
+</main>
+
+<footer id="about">
+  <strong>E-Book Library</strong><br>
+  A simple place to discover knowledge.<br>
+  English | हिंदी | मराठी<br>
+  © 2026 E-Book Library. All rights reserved.
+</footer>
+
+<script>
+const books = [
+  {
+    title: "The Power of Knowledge",
+    author: "Sample Author",
+    language: "English",
+    category: "Education",
+    icon: "📘",
+    color: "blue",
+    pdf: ""
+  },
+  {
+    title: "जीवन की नई राह",
+    author: "Sample Author",
+    language: "Hindi",
+    category: "Motivation",
+    icon: "📗",
+    color: "green",
+    pdf: ""
+  },
+  {
+    title: "माझे सुंदर जग",
+    author: "Sample Author",
+    language: "Marathi",
+    category: "Story",
+    icon: "📙",
+    color: "cream",
+    pdf: ""
+  },
+  {
+    title: "Learn Something New",
+    author: "Sample Author",
+    language: "English",
+    category: "Education",
+    icon: "📕",
+    color: "pink",
+    pdf: ""
+  },
+  {
+    title: "प्रेरणादायक विचार",
+    author: "Sample Author",
+    language: "Hindi",
+    category: "Motivation",
+    icon: "📚",
+    color: "cream",
+    pdf: ""
+  },
+  {
+    title: "मराठी साहित्य",
+    author: "Sample Author",
+    language: "Marathi",
+    category: "Literature",
+    icon: "📖",
+    color: "blue",
+    pdf: ""
+  }
+];
+
+let selectedCategory = "All";
+
+function renderBooks() {
+  const search = document.getElementById("searchInput")
+    .value.toLowerCase();
+  const language = document.getElementById("language").value;
+
+  const filtered = books.filter(book => {
+    const matchesSearch =
+      book.title.toLowerCase().includes(search) ||
+      book.author.toLowerCase().includes(search);
+
+    const matchesLanguage =
+      language === "All" || book.language === language;
+
+    const matchesCategory =
+      selectedCategory === "All" ||
+      book.category === selectedCategory;
+
+    return matchesSearch && matchesLanguage && matchesCategory;
+  });
+
+  const grid = document.getElementById("bookGrid");
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty">No books found. Try another search.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(book => `
+    <article class="book">
+      <div class="cover ${book.color}">${book.icon}</div>
+      <div class="book-info">
+        <h3>${book.title}</h3>
+        <p>Author: ${book.author}</p>
+        <p>Language: ${book.language}</p>
+        <p>Category: ${book.category}</p>
+        <button onclick="downloadBook('${book.pdf}')">
+          Download PDF
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function downloadBook(path) {
+  if (!path) {
+    alert("PDF not added yet. Please upload the book PDF and add its file path in the code.");
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = path;
+  link.download = "";
+  link.click();
+}
+
+document.querySelectorAll(".category").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".category").forEach(b =>
+      b.classList.remove("active")
+    );
+    button.classList.add("active");
+    selectedCategory = button.dataset.cat;
+    renderBooks();
+  });
+});
+
+document.getElementById("searchInput")
+  .addEventListener("input", renderBooks);
+
+renderBooks();
+</script>
+
+</body>
+</html>
