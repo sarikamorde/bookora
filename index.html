@@ -4,363 +4,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E-Book Library</title>
+<title>Bookora - YouTube Learning E-Book</title>
 <style>
-:root {
-  --bg: #faf9f6;
-  --white: #ffffff;
-  --text: #292d32;
-  --muted: #777b80;
-  --accent: #536b5c;
-  --border: #e9e7e1;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-}
-header {
-  background: white;
-  border-bottom: 1px solid var(--border);
-  padding: 18px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-.logo { font-size: 23px; font-weight: bold; }
-.logo span { color: var(--accent); }
-nav a {
-  text-decoration: none;
-  color: var(--text);
-  margin-left: 22px;
-  font-size: 14px;
-}
-.hero {
-  text-align: center;
-  padding: 65px 20px 45px;
-}
-.hero h1 { font-size: 38px; margin: 0 0 14px; }
-.hero p { color: var(--muted); line-height: 1.7; }
-.search {
-  max-width: 520px;
-  margin: 25px auto 0;
-  display: flex;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  overflow: hidden;
-}
-.search input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px;
-  border: none;
-  outline: none;
-  font-size: 15px;
-}
-.search button {
-  background: var(--accent);
-  color: white;
-  border: none;
-  padding: 0 22px;
-  cursor: pointer;
-}
-.container { max-width: 1100px; margin: auto; padding: 20px; }
-.section-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 20px 0;
-}
-.section-title h2 { font-size: 24px; }
-select {
-  padding: 10px 13px;
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 5px;
-  color: var(--text);
-}
-.categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 28px;
-}
-.category {
-  border: 1px solid var(--border);
-  background: white;
-  padding: 9px 17px;
-  border-radius: 20px;
-  cursor: pointer;
-}
-.category.active, .category:hover {
-  background: var(--accent);
-  color: white;
-}
-.book-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 22px;
-}
-.book {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  transition: transform .2s;
-}
-.book:hover { transform: translateY(-4px); }
-.cover {
-  height: 190px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 54px;
-  background: #e9e8df;
-}
-.cover.green { background: #dce6dc; }
-.cover.blue { background: #dce5ed; }
-.cover.cream { background: #eee4d6; }
-.cover.pink { background: #eadfe3; }
-.book-info { padding: 17px; }
-.book-info h3 { margin: 0 0 9px; font-size: 17px; }
-.book-info p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 6px 0;
-}
-.book-info button {
-  width: 100%;
-  padding: 11px;
-  margin-top: 13px;
-  background: var(--accent);
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-.book-info button:hover { background: #405447; }
-.empty {
-  grid-column: 1 / -1;
-  text-align: center;
-  color: var(--muted);
-  padding: 45px;
-}
-footer {
-  margin-top: 65px;
-  padding: 30px 15px;
-  text-align: center;
-  background: white;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-@media(max-width:600px) {
-  header { padding: 16px; }
-  nav a { margin-left: 9px; font-size: 12px; }
-  .logo { font-size: 19px; }
-  .hero { padding: 45px 15px 30px; }
-  .hero h1 { font-size: 29px; }
-  .container { padding: 15px; }
-  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .cover { height: 145px; font-size: 42px; }
-  .book-info { padding: 12px; }
-  .book-info h3 { font-size: 15px; }
-}
-@media(max-width:370px) {
-  .book-grid { grid-template-columns: 1fr; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f8f9fc;color:#20243a}
+header{background:#fff;padding:18px 7%;display:flex;
+justify-content:space-between;align-items:center;
+box-shadow:0 2px 12px #ddd}
+.logo{font-size:27px;font-weight:bold;color:#6741d9}
+nav a{margin-left:20px;text-decoration:none;color:#333}
+.hero{padding:65px 7%;display:flex;align-items:center;
+justify-content:space-between;gap:35px;
+background:linear-gradient(120deg,#171344,#6242ce);
+color:white;flex-wrap:wrap}
+.hero-text{max-width:550px}
+.hero h1{font-size:42px;margin-bottom:18px}
+.hero p{line-height:1.7;color:#eee;margin-bottom:25px}
+.btn{display:inline-block;background:#ffcf40;color:#222;
+padding:14px 25px;border-radius:8px;
+text-decoration:none;font-weight:bold}
+.hero-image{font-size:110px}
+section{padding:55px 7%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:30px;margin-bottom:10px}
+.book{background:white;border-radius:16px;padding:25px;
+max-width:340px;margin:auto;text-align:center;
+box-shadow:0 5px 25px #ddd}
+.cover{background:linear-gradient(145deg,#ff3535,#8d1717);
+color:white;padding:35px 15px;border-radius:12px;
+margin-bottom:20px}
+.cover h2{font-size:27px;margin:15px 0}
+.price{font-size:27px;color:#6741d9;font-weight:bold;margin:15px}
+.features{background:#eeeaff}
+.feature-grid{display:grid;grid-template-columns:
+repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.feature{background:white;padding:22px;border-radius:12px}
+.feature h3{margin-bottom:10px}
+.feature p{color:#666;line-height:1.6}
+footer{text-align:center;background:#171344;
+color:white;padding:25px}
+@media(max-width:600px){
+.hero h1{font-size:32px}
+nav a{margin-left:8px;font-size:13px}
+.hero-image{font-size:75px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">E-Book <span>Library</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#books">Books</a>
-    <a href="#about">About</a>
-  </nav>
+<div class="logo">📚 BOOKORA</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#ebook">E-Book</a>
+<a href="#learn">What You'll Learn</a>
+</nav>
 </header>
 
-<section class="hero" id="home">
-  <h1>Welcome to E-Book Library</h1>
-  <p>Discover, read and download your favourite books.<br>
-  ज्ञानाचा खजिना आता तुमच्या हातात!</p>
+<div class="hero" id="home">
+<div class="hero-text">
+<h1>Start Your YouTube Journey Today!</h1>
+<p>Learn how to create a YouTube account,
+set up your channel and become a content creator.
+Everything you need to start your digital journey
+in one easy-to-follow E-Book.</p>
+<a href="#ebook" class="btn">Explore E-Book →</a>
+</div>
+<div class="hero-image">🎬📱</div>
+</div>
 
-  <div class="search">
-    <input id="searchInput" type="search"
-      placeholder="Search books, authors...">
-    <button onclick="renderBooks()">Search</button>
-  </div>
+<section id="ebook">
+<div class="heading">
+<h2>Our Featured E-Book</h2>
+<p>Learn. Create. Grow.</p>
+</div>
+
+<div class="book">
+<div class="cover">
+<p>THE COMPLETE GUIDE</p>
+<h2>YOUTUBE<br>CONTENT CREATION</h2>
+<p>Beginner To Creator</p>
+📹 🎥 🚀
+</div>
+<h2>YouTube & Content Creation Guide</h2>
+<p>Step-by-step guide for beginners.</p>
+<div class="price">₹99</div>
+<a href="YOUR_PAYMENT_LINK" class="btn">Buy Now</a>
+</div>
 </section>
 
-<main class="container" id="books">
-  <div class="section-title">
-    <h2>Our Book Collection</h2>
-    <select id="language" onchange="renderBooks()">
-      <option value="All">All Languages</option>
-      <option value="English">English</option>
-      <option value="Hindi">हिंदी</option>
-      <option value="Marathi">मराठी</option>
-    </select>
-  </div>
+<section class="features" id="learn">
+<div class="heading">
+<h2>What Will You Learn?</h2>
+<p>Everything explained step by step</p>
+</div>
+<div class="feature-grid">
+<div class="feature">
+<h3>📱 1. Create YouTube Account</h3>
+<p>Learn how to create your Google
+account and start using YouTube.</p>
+</div>
+<div class="feature">
+<h3>🎯 2. Create Your Channel</h3>
+<p>Learn channel setup, name,
+profile picture and basic settings.</p>
+</div>
+<div class="feature">
+<h3>🎬 3. Content Creation</h3>
+<p>Learn how to plan and create
+engaging video content.</p>
+</div>
+<div class="feature">
+<h3>✂️ 4. Video Editing</h3>
+<p>Understand basic video editing
+and presentation techniques.</p>
+</div>
+<div class="feature">
+<h3>📤 5. Upload Videos</h3>
+<p>Learn how to upload videos,
+write titles and descriptions.</p>
+</div>
+<div class="feature">
+<h3>🚀 6. Grow Your Channel</h3>
+<p>Understand thumbnails, audience
+engagement and channel growth.</p>
+</div>
+</div>
+</section>
 
-  <div class="categories">
-    <button class="category active" data-cat="All">All Books</button>
-    <button class="category" data-cat="Education">Education</button>
-    <button class="category" data-cat="Story">Stories</button>
-    <button class="category" data-cat="Motivation">Motivation</button>
-    <button class="category" data-cat="Literature">Literature</button>
-  </div>
+<section style="text-align:center">
+<h2>Ready To Become A Content Creator?</h2>
+<p style="margin:15px">Start learning today with our beginner-friendly E-Book.</p>
+<a href="#ebook" class="btn">Get Your E-Book Now</a>
+</section>
 
-  <div class="book-grid" id="bookGrid"></div>
-</main>
-
-<footer id="about">
-  <strong>E-Book Library</strong><br>
-  A simple place to discover knowledge.<br>
-  English | हिंदी | मराठी<br>
-  © 2026 E-Book Library. All rights reserved.
+<footer>
+<h2>📚 BOOKORA</h2>
+<p>Your Digital Learning Store</p>
+<p>© 2026 Bookora. All Rights Reserved.</p>
 </footer>
-
-<script>
-const books = [
-  {
-    title: "The Power of Knowledge",
-    author: "Sample Author",
-    language: "English",
-    category: "Education",
-    icon: "📘",
-    color: "blue",
-    pdf: ""
-  },
-  {
-    title: "जीवन की नई राह",
-    author: "Sample Author",
-    language: "Hindi",
-    category: "Motivation",
-    icon: "📗",
-    color: "green",
-    pdf: ""
-  },
-  {
-    title: "माझे सुंदर जग",
-    author: "Sample Author",
-    language: "Marathi",
-    category: "Story",
-    icon: "📙",
-    color: "cream",
-    pdf: ""
-  },
-  {
-    title: "Learn Something New",
-    author: "Sample Author",
-    language: "English",
-    category: "Education",
-    icon: "📕",
-    color: "pink",
-    pdf: ""
-  },
-  {
-    title: "प्रेरणादायक विचार",
-    author: "Sample Author",
-    language: "Hindi",
-    category: "Motivation",
-    icon: "📚",
-    color: "cream",
-    pdf: ""
-  },
-  {
-    title: "मराठी साहित्य",
-    author: "Sample Author",
-    language: "Marathi",
-    category: "Literature",
-    icon: "📖",
-    color: "blue",
-    pdf: ""
-  }
-];
-
-let selectedCategory = "All";
-
-function renderBooks() {
-  const search = document.getElementById("searchInput")
-    .value.toLowerCase();
-  const language = document.getElementById("language").value;
-
-  const filtered = books.filter(book => {
-    const matchesSearch =
-      book.title.toLowerCase().includes(search) ||
-      book.author.toLowerCase().includes(search);
-
-    const matchesLanguage =
-      language === "All" || book.language === language;
-
-    const matchesCategory =
-      selectedCategory === "All" ||
-      book.category === selectedCategory;
-
-    return matchesSearch && matchesLanguage && matchesCategory;
-  });
-
-  const grid = document.getElementById("bookGrid");
-
-  if (!filtered.length) {
-    grid.innerHTML = '<div class="empty">No books found. Try another search.</div>';
-    return;
-  }
-
-  grid.innerHTML = filtered.map(book => `
-    <article class="book">
-      <div class="cover ${book.color}">${book.icon}</div>
-      <div class="book-info">
-        <h3>${book.title}</h3>
-        <p>Author: ${book.author}</p>
-        <p>Language: ${book.language}</p>
-        <p>Category: ${book.category}</p>
-        <button onclick="downloadBook('${book.pdf}')">
-          Download PDF
-        </button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function downloadBook(path) {
-  if (!path) {
-    alert("PDF not added yet. Please upload the book PDF and add its file path in the code.");
-    return;
-  }
-
-  const link = document.createElement("a");
-  link.href = path;
-  link.download = "";
-  link.click();
-}
-
-document.querySelectorAll(".category").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".category").forEach(b =>
-      b.classList.remove("active")
-    );
-    button.classList.add("active");
-    selectedCategory = button.dataset.cat;
-    renderBooks();
-  });
-});
-
-document.getElementById("searchInput")
-  .addEventListener("input", renderBooks);
-
-renderBooks();
-</script>
 
 </body>
 </html>
+
